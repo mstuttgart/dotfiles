@@ -1,5 +1,6 @@
 import = [
     "/home/michell/.config/alacritty/color.toml",
+  "~/.config/alacritty/gogh.toml",
 ]
 
 [env]
