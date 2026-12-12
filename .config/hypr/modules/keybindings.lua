@@ -11,6 +11,7 @@ bind(mod .. " + D", dsp.exec_cmd(programs.menu))
 bind(mod .. " + E", dsp.exec_cmd(programs.fileManager))
 bind(mod .. " + B", dsp.exec_cmd("firefox"))
 bind(mod .. " + N", dsp.exec_cmd("swaync-client -t"))
+bind(mod .. " + W", dsp.exec_cmd("waypaper"))
 
 -- Window management
 
