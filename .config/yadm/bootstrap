@@ -176,6 +176,24 @@ install_flatpak_apps() {
     done
 }
 
+configure_docker_group() {
+    log "Checking Docker group membership"
+
+    local username
+    username="$(id -un)"
+
+    if id -nG "$username" | tr ' ' '\n' | grep -Fxq docker; then
+        log "User is already a member of the Docker group"
+        return
+    fi
+
+    run sudo usermod -aG docker "$username"
+
+    if (( ! DRY_RUN )); then
+        log "Log out and log back in to apply group membership"
+    fi
+}
+
 validate_installation() {
     log "Validating installation"
 
@@ -240,6 +258,7 @@ main() {
     install_paru
     install_aur_packages
     install_flatpak_apps
+    configure_docker_group
 
     if ((DRY_RUN)); then
         log "Dry run completed. No changes were made."
