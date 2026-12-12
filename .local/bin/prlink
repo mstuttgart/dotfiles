@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+# Print the GitHub pull request URL for the current branch.
+#
+
+set -euo pipefail
+
+die() {
+    printf 'prlink: %s\n' "$*" >&2
+    exit 1
+}
+
+# Ensure we are inside a Git working tree.
+[[ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" == "true" ]] ||
+    die "Not inside a Git working tree."
+
+# Get the current branch.
+branch_name="$(git symbolic-ref --quiet --short HEAD)" ||
+    die "Detached HEAD. Switch to a branch first."
+
+# Get the remote push URL.
+repo_url="$(git remote get-url --push origin 2>/dev/null)" ||
+    die "Remote 'origin' not found."
+
+# Normalize GitHub remote URLs.
+case "$repo_url" in
+    git@github.com:*)
+        repo_url="https://github.com/${repo_url#git@github.com:}"
+        ;;
+    ssh://git@github.com/*)
+        repo_url="https://github.com/${repo_url#ssh://git@github.com/}"
+        ;;
+    git://github.com/*)
+        repo_url="https://github.com/${repo_url#git://github.com/}"
+        ;;
+    https://github.com/*)
+        ;;
+    *)
+        die "Remote 'origin' is not a supported GitHub URL."
+        ;;
+esac
+
+# Remove the optional .git suffix.
+repo_url="${repo_url%.git}"
+
+# Print the pull request URL.
+printf '%s/compare/%s?expand=1\n' "$repo_url" "$branch_name"
+
