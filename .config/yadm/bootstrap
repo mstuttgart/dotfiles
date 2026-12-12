@@ -1,0 +1,252 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+readonly BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+readonly PACKAGES_DIR="${BASE_DIR}/packages"
+
+DRY_RUN=0
+
+log() {
+    printf '\n==> %s\n' "$*"
+}
+
+warn() {
+    printf 'WARNING: %s\n' "$*" >&2
+}
+
+die() {
+    printf 'ERROR: %s\n' "$*" >&2
+    exit 1
+}
+
+run() {
+    if ((DRY_RUN)); then
+        printf '[dry-run]'
+        printf ' %q' "$@"
+        printf '\n'
+    else
+        "$@"
+    fi
+}
+
+trap 'printf "Bootstrap failed at line %s.\n" "$LINENO" >&2' ERR
+
+read_packages() {
+    awk '
+        {
+            sub(/#.*/, "")
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "")
+            if (length) print
+        }
+    ' "$1"
+}
+
+check_environment() {
+    log "Checking environment"
+
+    [[ $EUID -ne 0 ]] ||
+        die "Run bootstrap as a regular user, not root."
+
+    [[ -r /etc/os-release ]] ||
+        die "Unable to identify the operating system."
+
+    local ID=""
+    source /etc/os-release
+
+    [[ "$ID" == "arch" ]] ||
+        die "This bootstrap is intended for Arch Linux."
+
+    local cmd
+
+    for cmd in git sudo pacman pacman-conf awk; do
+        command -v "$cmd" >/dev/null ||
+            die "Required command not found: $cmd"
+    done
+
+    local manifest
+
+    for manifest in official.txt aur.txt flatpak.txt; do
+        [[ -r "${PACKAGES_DIR}/${manifest}" ]] ||
+            die "Missing package manifest: $manifest"
+    done
+
+    if ! pacman-conf --repo-list | grep -qx multilib; then
+        die "Enable multilib in /etc/pacman.conf first."
+    fi
+
+    log "Environment checks passed"
+}
+
+install_official_packages() {
+    log "Installing official packages"
+
+    local -a packages=()
+
+    mapfile -t packages < <(
+        read_packages "${PACKAGES_DIR}/official.txt"
+    )
+
+    if ((${#packages[@]} == 0)); then
+        die "Official package manifest is empty."
+    fi
+
+    run sudo pacman -Syu --needed "${packages[@]}"
+}
+
+install_paru() {
+    log "Checking AUR helper"
+
+    if command -v paru >/dev/null; then
+        log "Paru is already installed"
+        return
+    fi
+
+    if ((DRY_RUN)); then
+        printf '[dry-run] Clone and build paru from the AUR\n'
+        return
+    fi
+
+    local build_dir
+    build_dir="$(mktemp -d)"
+
+    if (
+        cd "$build_dir"
+
+        git clone https://aur.archlinux.org/paru.git
+
+        cd paru
+
+        makepkg -si
+    ); then
+        rm -rf -- "$build_dir"
+    else
+        warn "Build files preserved at: $build_dir"
+        die "Unable to install Paru."
+    fi
+}
+
+install_aur_packages() {
+    log "Installing AUR packages"
+
+    local -a packages=()
+
+    mapfile -t packages < <(
+        read_packages "${PACKAGES_DIR}/aur.txt"
+    )
+
+    if ((${#packages[@]} == 0)); then
+        log "No AUR packages to install"
+        return
+    fi
+
+    run paru -S --needed "${packages[@]}"
+}
+
+install_flatpak_apps() {
+    log "Installing Flatpak applications"
+
+    local -a apps=()
+
+    mapfile -t apps < <(
+        read_packages "${PACKAGES_DIR}/flatpak.txt"
+    )
+
+    if ((${#apps[@]} == 0)); then
+        log "No Flatpak applications to install"
+        return
+    fi
+
+    run flatpak remote-add \
+        --system \
+        --if-not-exists \
+        flathub \
+        https://flathub.org/repo/flathub.flatpakrepo
+
+    local app
+
+    for app in "${apps[@]}"; do
+        if command -v flatpak >/dev/null &&
+            flatpak info --system "$app" >/dev/null 2>&1; then
+
+            log "Already installed: $app"
+        else
+            run flatpak install --system flathub "$app"
+        fi
+    done
+}
+
+validate_installation() {
+    log "Validating installation"
+
+    local missing=0
+    local manifest package app
+
+    for manifest in official.txt aur.txt; do
+        while IFS= read -r package; do
+            if ! pacman -Q "$package" >/dev/null 2>&1; then
+                warn "Missing package: $package"
+                missing=$((missing + 1))
+            fi
+        done < <(read_packages "${PACKAGES_DIR}/${manifest}")
+    done
+
+    if ! command -v paru >/dev/null; then
+        warn "Paru is not installed"
+        missing=$((missing + 1))
+    fi
+
+    while IFS= read -r app; do
+        if ! flatpak info --system "$app" >/dev/null 2>&1; then
+            warn "Missing Flatpak application: $app"
+            missing=$((missing + 1))
+        fi
+    done < <(read_packages "${PACKAGES_DIR}/flatpak.txt")
+
+    if ((missing > 0)); then
+        die "Validation failed: $missing missing packages or applications."
+    fi
+
+    log "All required packages and applications are installed"
+}
+
+main() {
+    case "${1:-}" in
+        --dry-run)
+            DRY_RUN=1
+            ;;
+        --help | -h)
+            printf 'Usage: %s [--dry-run|--help]\n' "$0"
+            return
+            ;;
+        "")
+            ;;
+        *)
+            die "Unknown argument: $1"
+            ;;
+    esac
+
+    (($# <= 1)) || die "Too many arguments."
+
+    log "Arch Linux workstation bootstrap"
+
+    check_environment
+
+    if ((! DRY_RUN)); then
+        sudo -v
+    fi
+
+    install_official_packages
+    install_paru
+    install_aur_packages
+    install_flatpak_apps
+
+    if ((DRY_RUN)); then
+        log "Dry run completed. No changes were made."
+    else
+        validate_installation
+        log "Bootstrap completed successfully"
+    fi
+}
+
+main "$@"
