@@ -2,6 +2,12 @@
 
 Personal dotfiles and workstation configuration for Arch Linux and Hyprland, managed with Yadm.
 
+## Notes & caution
+
+- CAUTION: These are my personal settings and opinions. They may overwrite your existing configuration and may not be suitable for every environment. Review scripts (especially `yadm bootstrap`) before running.
+- If you prefer to test first, inspect repository files and copy selected dotfiles manually instead of running the full bootstrap.
+- The repository assumes use of zsh as the interactive shell and that you are comfortable installing tools via apt and Git.
+
 ## Stack
 
 | Component | Software |
@@ -49,6 +55,64 @@ Neovim configuration is maintained in a separate Git repository.
 
 Application data, personal documents, VPN credentials, game saves and container data are outside the scope of this repository.
 
-## Status
+## Installation
 
-Work in progress. Installation and configuration automation are being developed incrementally.
+This repository targets an existing Arch Linux base installation with a regular user account, network connectivity, sudo access and the multilib repository enabled.
+
+Install the required tools:
+
+```bash
+sudo pacman -S --needed git yadm
+```
+
+Clone the Arch Linux dotfiles:
+
+```bash
+yadm clone -b arch-linux --no-bootstrap --single-branch --no-tags \
+    https://github.com/mstuttgart/dotfiles.git
+```
+
+Preview the bootstrap:
+
+```bash
+~/.config/yadm/bootstrap --dry-run
+```
+
+Install the workstation packages:
+
+```bash
+yadm bootstrap
+```
+
+The bootstrap installs official packages, the Paru AUR helper, AUR packages and system-wide Flatpak applications.
+
+It can be executed repeatedly and does not automatically remove installed packages.
+
+System configuration, bootloader setup, storage configuration and personal data recovery are handled separately.
+
+## Updating
+
+```bash
+yadm pull
+yadm bootstrap
+```
+
+## Package Manifests
+
+| File | Description |
+|---|---|
+| `official.txt` | Official Arch Linux packages |
+| `aur.txt` | AUR packages |
+| `flatpak.txt` | Flatpak applications |
+
+Package manifests are located in `~/.config/yadm/packages/`.
+
+## Bootstrap Design
+
+- Bash and native Yadm bootstrap support.
+- No additional automation framework.
+- Interactive package installation.
+- Repeatable execution.
+- Explicit environment validation.
+- No automatic package removal.
+- No automatic partitioning or bootloader modification.
