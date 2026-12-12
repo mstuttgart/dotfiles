@@ -1,0 +1,58 @@
+[user]
+    name = Michell Stuttgart
+    email = michellstut@gmail.com
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = nvim
+
+[grep]
+    lineNumber = true
+
+[help]
+    autocorrect = prompt
+
+[fetch]
+    prune = true
+
+[pull]
+    rebase = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[rerere]
+    enabled = true
+
+[alias]
+    # Status
+    st = status
+    ts = status -sb
+
+    # Commits
+    cm = commit
+    cma = commit -a
+    amend = commit --amend
+    append = commit --amend --no-edit
+    adda = add .
+
+    # Branches
+    here = branch --show-current
+
+    # History
+    last = log -1 HEAD
+    gl = log --graph --oneline --decorate --all
+    df = diff --word-diff
+
+    # Operations
+    unstage = restore --staged
+
+    # Configuration
+    conf = config --global -e
+    aliases = config --get-regexp ^alias\\.
+
+[web]
+    browser = firefox
