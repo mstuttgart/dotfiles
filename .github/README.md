@@ -29,6 +29,7 @@ Personal dotfiles and workstation configuration for Arch Linux and Hyprland, man
 | Dotfiles Manager | Yadm |
 | Automation | Bash and Yadm Bootstrap |
 
+
 ## Design Principles
 
 - Prefer official Arch Linux repositories.
@@ -49,11 +50,37 @@ Personal dotfiles and workstation configuration for Arch Linux and Hyprland, man
 
 ## Scope
 
-This repository manages workstation configuration and software installation. It is not intended to serve as a personal data backup solution.
+This repository manages personal dotfiles and workstation applications. It is not a complete Arch Linux installation or system provisioning tool.
 
-Neovim configuration is maintained in a separate Git repository.
+The bootstrap handles:
 
-Application data, personal documents, VPN credentials, game saves and container data are outside the scope of this repository.
+- Official Arch Linux packages.
+- AUR packages and the Paru helper.
+- System-wide Flatpak applications.
+- Docker group membership.
+
+System-level configuration remains manual, including:
+
+- Disk partitioning and filesystems.
+- Bootloader and kernel configuration.
+- Hardware-specific drivers.
+- System services and networking.
+- Firewall and swap configuration.
+- Snapshots and system recovery.
+
+Hardware-specific packages may require adjustments to the package manifests when migrating to a different machine.
+
+The goal is to keep the repository simple, maintainable and independent of system-level configuration.
+
+### Neovim
+
+Neovim itself, language servers, formatters and development tools are installed through the bootstrap.
+
+The Neovim configuration is maintained in a separate Git repository and must be cloned manually.
+
+Its configuration, plugins and local data are not managed by Yadm.
+
+This separation allows both repositories to evolve independently.
 
 ## Installation
 
