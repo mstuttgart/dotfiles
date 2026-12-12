@@ -1,0 +1,181 @@
+@import "themes/mocha.css";
+
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font";
+    font-size: 13px;
+}
+
+/* Control center */
+
+.control-center {
+    background-color: @base;
+    color: @text;
+
+    border: 1px solid @surface1;
+    border-radius: 12px;
+
+    padding: 12px;
+}
+
+/* Notifications */
+
+.notification-row {
+    outline: none;
+}
+
+.notification {
+    background-color: @surface0;
+    color: @text;
+
+    border: 1px solid @surface1;
+    border-radius: 10px;
+
+    margin: 6px;
+    padding: 4px;
+}
+
+.notification-content {
+    padding: 10px;
+    background: transparent;
+}
+
+.notification.critical {
+    border-color: @red;
+}
+
+.summary {
+    font-weight: bold;
+    color: @text;
+}
+
+.body {
+    color: @subtext;
+}
+
+.time {
+    color: @subtext;
+    font-size: 11px;
+}
+
+/* Buttons */
+
+button {
+    background-color: @surface0;
+    color: @text;
+
+    border: none;
+    border-radius: 8px;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+button:hover {
+    background-color: @surface1;
+}
+
+.close-button {
+    background-color: @surface1;
+    color: @red;
+
+    border-radius: 8px;
+}
+
+.close-button:hover {
+    background-color: @red;
+    color: @crust;
+}
+
+/* Title */
+
+.widget-title {
+    color: @text;
+    margin: 4px 4px 12px;
+}
+
+.widget-title > label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.widget-title > button {
+    color: @red;
+    padding: 6px 12px;
+}
+
+/* Do not disturb */
+
+.widget-dnd {
+    background-color: @surface0;
+
+    border-radius: 8px;
+    padding: 10px;
+    margin: 6px 0;
+}
+
+.widget-dnd > switch {
+    background-color: @surface1;
+    border: none;
+    border-radius: 20px;
+}
+
+.widget-dnd > switch:checked {
+    background-color: @mauve;
+}
+
+.widget-dnd > switch slider {
+    background-color: @text;
+    border-radius: 20px;
+}
+
+/* Volume */
+
+.widget-volume {
+    background-color: @surface0;
+
+    border-radius: 8px;
+    padding: 12px;
+    margin: 6px 0;
+}
+
+.widget-volume label {
+    color: @blue;
+    font-size: 18px;
+}
+
+scale trough {
+    background-color: @surface1;
+    border-radius: 10px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background-color: @blue;
+    border-radius: 10px;
+}
+
+scale slider {
+    background-color: @text;
+    border-radius: 50%;
+    min-width: 12px;
+    min-height: 12px;
+}
+
+/* Media player */
+
+.widget-mpris {
+    background-color: @surface0;
+
+    border-radius: 8px;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+.widget-mpris-title {
+    color: @text;
+    font-weight: bold;
+}
+
+.widget-mpris-subtitle {
+    color: @subtext;
+}

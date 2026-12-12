@@ -1,0 +1,31 @@
+{
+    "network": {
+        "interval": 5,
+
+        "format-wifi": "󰤨 {signalStrength}%",
+        "format-ethernet": "󰈀 LAN",
+        "format-disconnected": "󰤭 Offline",
+
+        "tooltip-format-wifi": "{essid}\n{ipaddr}\nSignal: {signalStrength}%",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+
+        "on-click": "nm-connection-editor"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn-status.sh",
+    "return-type": "json",
+    "interval": 3,
+    "signal": 8,
+    "format": "{}",
+    "tooltip": true,
+    "escape": true,
+    "on-click": "~/.config/waybar/scripts/vpn-menu.sh",
+    "on-click-right": "nm-connection-editor"
+    }
+
+}

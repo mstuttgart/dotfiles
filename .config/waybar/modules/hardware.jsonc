@@ -1,0 +1,22 @@
+{
+    "cpu": {
+        "interval": 5,
+        "format": "󰻠 {usage}%",
+        "tooltip": true,
+        "on-click": "gnome-system-monitor"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛 {used:0.1f}G",
+        "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB",
+        "on-click": "gnome-system-monitor"
+    },
+
+    "temperature": {
+        "interval": 5,
+        "critical-threshold": 85,
+        "format": "󰔏 {temperatureC}°C",
+        "format-critical": "󰸁 {temperatureC}°C"
+    }
+}

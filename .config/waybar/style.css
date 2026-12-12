@@ -1,0 +1,157 @@
+@import "themes/mocha.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    font-weight: 500;
+
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @base;
+    color: @text;
+    border-radius: 8px;
+}
+
+/* Workspaces */
+
+#workspaces {
+    margin: 4px;
+}
+
+#workspaces button {
+    color: @subtext;
+    background-color: @surface0;
+
+    padding: 0 8px;
+    margin: 0 2px;
+
+    border-radius: 5px;
+}
+
+#workspaces button.active {
+    background-color: @blue;
+    color: @crust;
+}
+
+#workspaces button:hover {
+    background-color: @surface1;
+    color: @text;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @crust;
+}
+
+/* Shared modules */
+
+#custom-launcher,
+#clock,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#tray,
+#custom-notification,
+#custom-power {
+    background-color: @surface0;
+
+    padding: 0 10px;
+    margin: 4px 1px;
+
+    border-radius: 5px;
+}
+
+/* Individual colors */
+
+#custom-launcher {
+    color: @blue;
+    font-size: 17px;
+    margin-left: 5px;
+}
+
+#clock {
+    color: @text;
+}
+
+#cpu {
+    color: @green;
+}
+
+#memory {
+    color: @yellow;
+}
+
+#temperature {
+    color: @peach;
+}
+
+#temperature.critical {
+    color: @crust;
+    background-color: @red;
+}
+
+#network {
+    color: @blue;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+#pulseaudio {
+    color: @mauve;
+}
+
+#pulseaudio.muted {
+    color: @subtext;
+}
+
+#custom-notification {
+    color: @pink;
+}
+
+#custom-power {
+    color: @red;
+    margin-right: 5px;
+}
+
+/* Tooltips */
+
+tooltip {
+    background-color: @mantle;
+    border: 1px solid @surface1;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 6px;
+}
+
+/* VPN */
+
+#custom-vpn {
+    background-color: @surface0;
+    padding: 0 10px;
+    margin: 4px 1px;
+    border-radius: 5px;
+    color: @subtext;
+}
+
+#custom-vpn.connected {
+    color: @green;
+}
+
+#custom-vpn.disconnected {
+    color: @subtext;
+}
+
+#custom-vpn.error {
+    color: @red;
+}

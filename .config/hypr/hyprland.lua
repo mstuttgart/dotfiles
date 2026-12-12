@@ -1,0 +1,10 @@
+-- Hyprland 0.57.2: modular configuration
+require("modules.environment")
+require("modules.monitors")
+require("modules.appearance")
+require("modules.animations")
+require("modules.layouts")
+require("modules.input")
+require("modules.keybindings")
+require("modules.windowrules")
+require("modules.autostart")

@@ -1,0 +1,11 @@
+{
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-number": true,
+        "all-outputs": false,
+        "persistent-workspaces": {
+            "*": 5
+        }
+    }
+}

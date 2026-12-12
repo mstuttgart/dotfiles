@@ -1,0 +1,31 @@
+{
+    "clock": {
+        "interval": 60,
+        "locale": "pt_BR.UTF-8",
+        "timezone": "America/Sao_Paulo",
+
+        "format": "󰃭  {:%a, %d %b  %H:%M}",
+        "format-alt": "󰥔  {:%d/%m/%Y %H:%M}",
+
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>",
+
+        "calendar": {
+            "mode": "month",
+	    "on-scroll": 1,
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'>{}</span>",
+                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        },
+
+        "on-click-right": "gnome-calendar",
+
+	"actions": {
+    	  "on-scroll-up": "shift_up",
+    	  "on-scroll-down": "shift_down"
+	}
+    }
+}
