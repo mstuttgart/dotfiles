@@ -19,8 +19,6 @@ System configuration is managed separately from user dotfiles.
 
 System configuration must be applied explicitly.
 
-GNU Stow must not be used to manage system files under `/etc`, `/boot` or `/usr/local`.
-
 Machine-specific settings, such as filesystem UUIDs and partition layouts, must be reviewed before applying any configuration.
 
 System configuration scripts must not overwrite existing files without explicit confirmation.
