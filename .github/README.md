@@ -213,6 +213,28 @@ yadm push
 
 Package versions are intentionally not pinned, following the rolling-release nature of Arch Linux.
 
+### Personal Scripts
+
+Personal scripts and executables are stored in `~/.local/bin`, which is automatically added to the shell PATH.
+
+| Script | Description |
+|---|---|
+| `prlink` | Prints the GitHub pull request creation URL for the current Git branch. |
+
+Example:
+
+```bash
+prlink
+```
+
+Copy the URL to the Wayland clipboard:
+
+```bash
+prlink | wl-copy
+```
+
+Scripts are managed directly by Yadm without additional installation steps.
+
 ## Neovim
 
 Neovim, language servers, formatters and development tools are installed through the bootstrap.
