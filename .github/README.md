@@ -1,145 +1,251 @@
-# Arch Linux Dotfiles
+# Dotfiles
 
-Personal dotfiles and workstation configuration for Arch Linux and Hyprland, managed with Yadm.
+Personal dotfiles for my Arch Linux workstation, built around Hyprland, Wayland and a minimal development environment.
 
-## Notes & caution
+Managed with [Yadm](https://yadm.io/) and a native Bash bootstrap.
 
-- CAUTION: These are my personal settings and opinions. They may overwrite your existing configuration and may not be suitable for every environment. Review scripts (especially `yadm bootstrap`) before running.
-- If you prefer to test first, inspect repository files and copy selected dotfiles manually instead of running the full bootstrap.
-- The repository assumes use of zsh as the interactive shell and that you are comfortable installing tools via apt and Git.
+![Desktop screenshot](screenshot.png)
 
-## Stack
+## Overview
 
-| Component | Software |
+This repository provides a reproducible personal desktop and development environment while keeping system administration separate from user configuration.
+
+The main goals are:
+
+- Simplicity and maintainability.
+- Minimal dependencies.
+- Native tools whenever possible.
+- Official repositories before AUR and Flatpak.
+- Explicit and predictable configuration.
+- No unnecessary automation frameworks.
+
+## Environment
+
+| Component | Application |
 |---|---|
 | Distribution | Arch Linux |
-| Bootloader | systemd-boot |
-| Filesystem | Btrfs |
-| Window Manager | Hyprland |
-| Display Protocol | Wayland |
+| Display protocol | Wayland |
+| Compositor | Hyprland |
+| Status bar | Waybar |
+| Application launcher | Fuzzel |
 | Terminal | Alacritty |
 | Shell | Bash |
 | Prompt | Starship |
-| Status Bar | Waybar |
-| Application Launcher | Fuzzel |
+| File manager | Thunar |
 | Notifications | SwayNotificationCenter |
-| File Manager | Thunar |
+| Screen locker | Hyprlock |
+| Idle management | Hypridle |
+| Wallpaper daemon | Hyprpaper |
+| Wallpaper selector | Waypaper |
 | Editor | Neovim |
-| Theme | Catppuccin Mocha |
-| Dotfiles Manager | Yadm |
-| Automation | Bash and Yadm Bootstrap |
-
-
-## Design Principles
-
-- Prefer official Arch Linux repositories.
-- Use AUR and Flatpak when appropriate.
-- Keep configurations minimal and modular.
-- Prefer upstream defaults whenever possible.
-- Manage dotfiles directly in their original locations.
-- Separate user configuration from system configuration.
-- Avoid unnecessary dependencies and background services.
-- Never store credentials or private data in the repository.
+| IDE | Visual Studio Code |
+| System monitor | Btop |
+| GTK theme | Catppuccin Mocha |
+| Icon theme | Papirus Dark |
+| Cursor theme | Bibata Modern Ice |
+| Interface font | Inter |
+| Monospace font | JetBrains Mono Nerd Font |
+| Dotfiles manager | Yadm |
+| AUR helper | Paru |
 
 ## Repository Structure
 
-- `.config/` — Application configuration files.
-- `.config/yadm/` — Bootstrap, package lists and installation scripts.
-- `.local/share/wallpapers/` — Selected desktop wallpapers.
-- `.github/` — Documentation and screenshots.
+```text
+.
+├── .bash_profile
+├── .bashrc
+├── .config/
+│   ├── alacritty/
+│   ├── btop/
+│   ├── fuzzel/
+│   ├── git/
+│   ├── gtk-3.0/
+│   ├── hypr/
+│   ├── swaync/
+│   ├── waybar/
+│   └── yadm/
+│       ├── bootstrap
+│       └── packages/
+│           ├── official.txt
+│           ├── aur.txt
+│           └── flatpak.txt
+└── .github/
+    ├── LICENSE
+    ├── README.md
+    └── screenshot.png
+```
 
-## Scope
+The repository mirrors the home directory structure. Yadm manages configuration files directly without requiring symbolic links.
 
-This repository manages personal dotfiles and workstation applications. It is not a complete Arch Linux installation or system provisioning tool.
+## Requirements
 
-The bootstrap handles:
+Before installing the dotfiles, make sure you have:
 
-- Official Arch Linux packages.
-- AUR packages and the Paru helper.
-- System-wide Flatpak applications.
-- Docker group membership.
+- A working Arch Linux base installation.
+- A regular user account with sudo access.
+- Network connectivity.
+- The multilib repository enabled.
+- Hardware-specific system configuration completed.
 
-System-level configuration remains manual, including:
-
-- Disk partitioning and filesystems.
-- Bootloader and kernel configuration.
-- Hardware-specific drivers.
-- System services and networking.
-- Firewall and swap configuration.
-- Snapshots and system recovery.
-
-Hardware-specific packages may require adjustments to the package manifests when migrating to a different machine.
-
-The goal is to keep the repository simple, maintainable and independent of system-level configuration.
-
-### Neovim
-
-Neovim itself, language servers, formatters and development tools are installed through the bootstrap.
-
-The Neovim configuration is maintained in a separate Git repository and must be cloned manually.
-
-Its configuration, plugins and local data are not managed by Yadm.
-
-This separation allows both repositories to evolve independently.
+Review the package manifests before running the bootstrap on different hardware.
 
 ## Installation
 
-This repository targets an existing Arch Linux base installation with a regular user account, network connectivity, sudo access and the multilib repository enabled.
-
-Install the required tools:
+### 1. Install the required tools
 
 ```bash
-sudo pacman -S --needed git yadm
+sudo pacman -Syu --needed git yadm
 ```
 
-Clone the Arch Linux dotfiles:
+### 2. Clone the dotfiles
 
 ```bash
 yadm clone -b arch-linux --no-bootstrap --single-branch --no-tags \
     https://github.com/mstuttgart/dotfiles.git
 ```
 
-Preview the bootstrap:
+Back up existing configuration files before cloning.
+
+### 3. Preview the bootstrap
 
 ```bash
 ~/.config/yadm/bootstrap --dry-run
 ```
 
-Install the workstation packages:
+### 4. Run the bootstrap
 
 ```bash
 yadm bootstrap
 ```
 
-The bootstrap installs official packages, the Paru AUR helper, AUR packages and system-wide Flatpak applications.
+The bootstrap handles:
 
-It can be executed repeatedly and does not automatically remove installed packages.
+- Official Arch Linux packages.
+- Paru installation when required.
+- AUR packages.
+- System-wide Flatpak applications.
+- Docker group membership.
+- Package installation validation.
 
-System configuration, bootloader setup, storage configuration and personal data recovery are handled separately.
+Package installation remains interactive. The bootstrap does not automatically remove installed packages.
+
+Running the bootstrap may also perform a full system upgrade.
+
+### 5. Complete the setup
+
+Configure any required system services and hardware-specific settings manually.
+
+Log out and log back in if Docker group membership has changed.
+
+The Neovim configuration and personal wallpapers are managed separately.
 
 ## Updating
 
+Update the dotfiles:
+
 ```bash
 yadm pull
+```
+
+Install any newly required packages:
+
+```bash
 yadm bootstrap
 ```
 
-## Package Manifests
+The bootstrap can be executed repeatedly without unnecessarily reinstalling existing packages.
+
+## Package Management
+
+Package manifests are stored in:
+
+```text
+~/.config/yadm/packages/
+```
 
 | File | Description |
 |---|---|
-| `official.txt` | Official Arch Linux packages |
-| `aur.txt` | AUR packages |
-| `flatpak.txt` | Flatpak applications |
+| `official.txt` | Explicitly installed official packages |
+| `aur.txt` | Explicitly installed AUR packages |
+| `flatpak.txt` | System-wide Flatpak applications |
 
-Package manifests are located in `~/.config/yadm/packages/`.
+### Refresh official packages
 
-## Bootstrap Design
+```bash
+pacman -Qqen | LC_ALL=C sort -u \
+    > ~/.config/yadm/packages/official.txt
+```
 
-- Bash and native Yadm bootstrap support.
-- No additional automation framework.
-- Interactive package installation.
-- Repeatable execution.
-- Explicit environment validation.
-- No automatic package removal.
-- No automatic partitioning or bootloader modification.
+### Refresh AUR packages
+
+```bash
+pacman -Qqem \
+    | grep -vE '^(paru|paru-debug)$' \
+    | LC_ALL=C sort -u \
+    > ~/.config/yadm/packages/aur.txt
+```
+
+Paru is installed separately by the bootstrap.
+
+Review foreign packages before committing the manifest, as not every foreign package necessarily originates from the AUR.
+
+### Refresh Flatpak applications
+
+```bash
+flatpak list --system --app --columns=application \
+    | LC_ALL=C sort -u \
+    > ~/.config/yadm/packages/flatpak.txt
+```
+
+### Commit package changes
+
+```bash
+yadm diff
+
+yadm add ~/.config/yadm/packages/
+
+yadm diff --cached
+
+yadm commit -m "chore(packages): update package manifests"
+
+yadm push
+```
+
+Package versions are intentionally not pinned, following the rolling-release nature of Arch Linux.
+
+## Neovim
+
+Neovim, language servers, formatters and development tools are installed through the bootstrap.
+
+The Neovim configuration is maintained in a separate Git repository using the `arch-linux` branch.
+
+Cloning and updating its configuration are manual operations.
+
+Neovim plugins are managed through its native package manager, `vim.pack`.
+
+Its configuration and local data are not managed by Yadm.
+
+## Scope
+
+This repository manages personal configuration files and workstation applications. It is not a complete Arch Linux installation or system provisioning tool.
+
+The following remain outside its scope:
+
+- Disk partitioning and filesystems.
+- Bootloader and kernel configuration.
+- Hardware-specific system configuration.
+- System services and networking.
+- Firewall and swap configuration.
+- System snapshots and recovery.
+- VPN profiles and credentials.
+- Personal files and wallpapers.
+- Application data and game libraries.
+- Neovim configuration.
+
+The package manifests reflect the current workstation and may require adjustments when migrating to different hardware.
+
+Membership in the Docker group grants root-equivalent privileges and should be considered carefully on shared systems.
+
+## License
+
+See [LICENSE](LICENSE) for details.
