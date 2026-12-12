@@ -1,0 +1,6 @@
+bibata-cursor-theme
+catppuccin-gtk-theme-mocha
+postman-bin
+teams-for-linux
+visual-studio-code-bin
+waypaper
