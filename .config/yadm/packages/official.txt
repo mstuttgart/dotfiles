@@ -29,6 +29,7 @@ fastfetch
 fd
 filezilla
 firefox
+flameshot
 flatpak
 fuzzel
 fzf
@@ -130,6 +131,8 @@ tig
 tree
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
+tmux
+tmuxp
 tumbler
 typescript
 typescript-language-server
