@@ -7,8 +7,8 @@
 
 # User-local executables
 case ":$PATH:" in
-    *":$HOME/.local/bin:"*) ;;
-    *) export PATH="$HOME/.local/bin:$PATH" ;;
+*":$HOME/.local/bin:"*) ;;
+*) export PATH="$HOME/.local/bin:$PATH" ;;
 esac
 
 alias ls='ls --color=auto'
@@ -85,15 +85,15 @@ alias denv='deactivate'
 
 alias nvimclean='nvim --clean'
 
-nvimconf() {
-    cd "$HOME/.config/nvim" && nvim .
-}
+nvimconf() (
+  cd "${XDG_CONFIG_HOME:-$HOME/.config}/nvim" &&
+    nvim .
+)
 
 nvimdel() {
-    rm -rI -- \
-        "$HOME/.local/share/nvim" \
-        "$HOME/.local/state/nvim" \
-        "$HOME/.cache/nvim"
+  rm -rI -- \
+    "$HOME/.local/share/nvim" \
+    "$HOME/.local/state/nvim"
 }
 
 # -----------------------------------------------------------------------------
@@ -101,7 +101,7 @@ nvimdel() {
 # -----------------------------------------------------------------------------
 
 if command -v fzf >/dev/null 2>&1; then
-    eval "$(fzf --bash)"
+  eval "$(fzf --bash)"
 fi
 
 # -----------------------------------------------------------------------------
@@ -109,7 +109,7 @@ fi
 # -----------------------------------------------------------------------------
 
 if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init bash)"
+  eval "$(zoxide init bash)"
 fi
 
 # -----------------------------------------------------------------------------
@@ -117,10 +117,9 @@ fi
 # -----------------------------------------------------------------------------
 
 if command -v starship >/dev/null 2>&1; then
-    export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-    eval "$(starship init bash)"
+  export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+  eval "$(starship init bash)"
 fi
 
 # Virtual environment
 export VIRTUAL_ENV_DISABLE_PROMPT=1
-
