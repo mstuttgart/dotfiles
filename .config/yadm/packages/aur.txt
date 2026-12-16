@@ -4,3 +4,4 @@ postman-bin
 teams-for-linux
 visual-studio-code-bin
 waypaper
+lemminx
