@@ -19,6 +19,12 @@ The main goals are:
 - Explicit and predictable configuration.
 - No unnecessary automation frameworks.
 
+> [!WARNING]  
+> These are my personal settings. They may overwrite your existing configuration and may not
+be suitable for every environment. Review scripts (especially yadm bootstrap) before running.
+> 
+> If you prefer to test first, inspect repository files and copy selected dotfiles manually instead of running the full bootstrap.
+
 ## Environment
 
 | Component | Application |
@@ -28,7 +34,7 @@ The main goals are:
 | Compositor | Hyprland |
 | Status bar | Waybar |
 | Application launcher | Fuzzel |
-| Terminal | Alacritty |
+| Terminal | Kitty |
 | Shell | Bash |
 | Prompt | Starship |
 | File manager | Thunar |
@@ -48,46 +54,22 @@ The main goals are:
 | Dotfiles manager | Yadm |
 | AUR helper | Paru |
 
-## Repository Structure
+### Shell tools
 
-```text
-.
-├── .bash_profile
-├── .bashrc
-├── .config/
-│   ├── alacritty/
-│   ├── btop/
-│   ├── fuzzel/
-│   ├── git/
-│   ├── gtk-3.0/
-│   ├── hypr/
-│   ├── swaync/
-│   ├── waybar/
-│   └── yadm/
-│       ├── bootstrap
-│       └── packages/
-│           ├── official.txt
-│           ├── aur.txt
-│           └── flatpak.txt
-└── .github/
-    ├── LICENSE
-    ├── README.md
-    └── screenshot.png
-```
+- [tig](https://github.com/jonas/tig)             : Text-mode interface for git
+- [bat](https://github.com/sharkdp/bat)           : A cat(1) clone with wings
+- [fzf](https://github.com/junegunn/fzf)          : A command-line fuzzy finder
+- [exa](https://github.com/ogham/exa)             : A modern replacement for ‘ls’
+- [btop](https://github.com/aristocratos/btop)    : A monitor of resources
+- [fd](https://github.com/sharkdp/fd)             : A simple, fast and user-friendly alternative to 'find'
+- [zoxide](https://github.com/ajeetdsouza/zoxide) : A smarter cd command. Supports all major shells.
 
-The repository mirrors the home directory structure. Yadm manages configuration files directly without requiring symbolic links.
-
-## Requirements
-
-Before installing the dotfiles, make sure you have:
-
-- A working Arch Linux base installation.
-- A regular user account with sudo access.
-- Network connectivity.
-- The multilib repository enabled.
-- Hardware-specific system configuration completed.
-
-Review the package manifests before running the bootstrap on different hardware.
+> [!NOTE]  
+> Neovim, language servers, formatters and development tools are installed through the bootstrap.
+>
+> The Neovim configuration is maintained in a separate Git repository [here](https://github.com/mstuttgart/nvim) using the `arch-linux` branch.
+>
+> Its configuration and local data are not managed by Yadm.
 
 ## Installation
 
@@ -131,30 +113,6 @@ Package installation remains interactive. The bootstrap does not automatically r
 
 Running the bootstrap may also perform a full system upgrade.
 
-### 5. Complete the setup
-
-Configure any required system services and hardware-specific settings manually.
-
-Log out and log back in if Docker group membership has changed.
-
-The Neovim configuration and personal wallpapers are managed separately.
-
-## Updating
-
-Update the dotfiles:
-
-```bash
-yadm pull
-```
-
-Install any newly required packages:
-
-```bash
-yadm bootstrap
-```
-
-The bootstrap can be executed repeatedly without unnecessarily reinstalling existing packages.
-
 ## Package Management
 
 Package manifests are stored in:
@@ -169,105 +127,6 @@ Package manifests are stored in:
 | `aur.txt` | Explicitly installed AUR packages |
 | `flatpak.txt` | System-wide Flatpak applications |
 
-### Refresh official packages
 
-```bash
-pacman -Qqen | LC_ALL=C sort -u \
-    > ~/.config/yadm/packages/official.txt
-```
 
-### Refresh AUR packages
 
-```bash
-pacman -Qqem \
-    | grep -vE '^(paru|paru-debug)$' \
-    | LC_ALL=C sort -u \
-    > ~/.config/yadm/packages/aur.txt
-```
-
-Paru is installed separately by the bootstrap.
-
-Review foreign packages before committing the manifest, as not every foreign package necessarily originates from the AUR.
-
-### Refresh Flatpak applications
-
-```bash
-flatpak list --system --app --columns=application \
-    | LC_ALL=C sort -u \
-    > ~/.config/yadm/packages/flatpak.txt
-```
-
-### Commit package changes
-
-```bash
-yadm diff
-
-yadm add ~/.config/yadm/packages/
-
-yadm diff --cached
-
-yadm commit -m "chore(packages): update package manifests"
-
-yadm push
-```
-
-Package versions are intentionally not pinned, following the rolling-release nature of Arch Linux.
-
-### Personal Scripts
-
-Personal scripts and executables are stored in `~/.local/bin`, which is automatically added to the shell PATH.
-
-| Script | Description |
-|---|---|
-| `prlink` | Prints the GitHub pull request creation URL for the current Git branch. |
-
-Example:
-
-```bash
-prlink
-```
-
-Copy the URL to the Wayland clipboard:
-
-```bash
-prlink | wl-copy
-```
-
-Scripts are managed directly by Yadm without additional installation steps.
-
-## Neovim
-
-Neovim, language servers, formatters and development tools are installed through the bootstrap.
-
-The Neovim configuration is maintained in a separate Git repository using the `arch-linux` branch.
-
-Cloning and updating its configuration are manual operations.
-
-Neovim plugins are managed through its native package manager, `vim.pack`.
-
-Its configuration and local data are not managed by Yadm.
-
-## Scope
-
-This repository manages personal configuration files and workstation applications. It is not a complete Arch Linux installation or system provisioning tool.
-
-The following remain outside its scope:
-
-- Disk partitioning and filesystems.
-- Bootloader and kernel configuration.
-- Hardware-specific system configuration.
-- System services and networking.
-- Firewall and swap configuration.
-- System snapshots and recovery.
-- VPN profiles and credentials.
-- Personal files and wallpapers.
-- Application data and game libraries.
-- Neovim configuration.
-
-The package manifests reflect the current workstation and may require adjustments when migrating to different hardware.
-
-Membership in the Docker group grants root-equivalent privileges and should be considered carefully on shared systems.
-
-## License
-
-See [LICENSE](LICENSE) for details.
