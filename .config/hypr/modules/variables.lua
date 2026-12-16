@@ -1,5 +1,5 @@
 return {
-    terminal = "alacritty",
+    terminal = "kitty",
     fileManager = "thunar",
     menu = "fuzzel",
     mainMod = "SUPER",
